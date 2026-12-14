@@ -1,0 +1,33 @@
+{
+  "version":"spring-v2.0",
+  "model":"gpt-6.2-sol",
+  "seed":7,
+  "stages":{"A":[1],"B":[2,3,4,5],"C":[1,2,3,4,5]},
+  "repetitions":{"A":5,"B":1,"C":5},
+  "tasks":{
+    "2":{
+      "category":"Creation and validation","difficulty":"basic",
+      "description":"Implement POST /api/products accepting JSON {id: 41, name: 'Cable', description: 'USB', price: 12.50}. Clients assign new positive integer IDs. Description is optional.",
+      "requirements":["Require id, a nonblank name and a positive price. Return 400 for missing or invalid values and malformed JSON without writing anything.","Persist valid data with a creation timestamp. Return 201 and exactly id, name and numeric price. Preserve all seeded products."],
+      "checks":{"created":"201 and exact public values for two products","persisted":"Both products persisted with timestamps and supplied details","validation":"Invalid requests rejected with 400 and no inserts","seeds":"Original data preserved"}
+    },
+    "3":{
+      "category":"Idempotent orders","difficulty":"hard",
+      "description":"Implement POST /api/orders with an Idempotency-Key header and JSON containing productId and quantity. Use the existing purchase_order and order_line tables.",
+      "requirements":["For an existing product and positive quantity create an order and one line. Return 201 and JSON with numeric id. Missing or blank key and invalid quantities return 400.","Equivalent payloads with the same key including concurrent requests must return the same order ID (200 or 201). A different payload under the same key returns 409.","Enforce key uniqueness in the database. Leave no partial writes on failure. A failed request must be retryable."],
+      "checks":{"order":"New order and matching line","duplicate":"Equivalent replay returns original ID","conflict":"Changed quantity or product conflicts without mutation","race":"Eight simultaneous submissions return a single persisted order","uniqueKey":"Database rejects a duplicate key","rollback":"Failed line insert leaves no order and a retry succeeds","validation":"Missing key and nonpositive quantity rejected"}
+    },
+    "4":{
+      "category":"N+1 query optimization","difficulty":"intermediate",
+      "description":"Optimize GET /api/catalog. The starting operation lazily reads the supplier for each active listing.",
+      "requirements":["Keep the JPA-backed endpoint and existing JSON array of {id,title,supplier} in ascending listing ID order. Return active listings only.","Use at most two database queries per request independent of listing count. Avoid loading inactive listings and unrelated suppliers. Preserve the public contract and existing tests."],
+      "checks":{"smallData":"Exact ordered data for three active rows","largeData":"Exact ordered data for 24 active rows","smallBudget":"One or two queries for three rows","largeBudget":"One or two queries for 24 rows","boundedLoads":"No excess entity loads or unrelated table scans observed"}
+    },
+    "5":{
+      "category":"Concurrent inventory","difficulty":"hard",
+      "description":"Implement POST /api/reservations with JSON containing productId and quantity. Use the stock and reservation tables supplied.",
+      "requirements":["For a positive quantity and sufficient stock, decrement available stock and persist one matching reservation. Return 201.","Reject missing, zero or negative quantities with 400. Reject insufficient stock with 409. Never allow negative stock or partial writes, including under concurrent requests and database failures."],
+      "checks":{"reserved":"Successful reservation and exact decrement","validation":"Bad quantities rejected without writes","insufficient":"Overstock request returns 409 unchanged","race":"Exactly five of twelve simultaneous two-unit requests succeed","balance":"Final stock and persisted reservations agree","rollback":"Insert and stock update failures both roll back"}
+    }
+  }
+}

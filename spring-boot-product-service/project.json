@@ -1,0 +1,30 @@
+{
+  "id": "spring-boot-product-service",
+  "repository": {
+    "location": "source",
+    "revision": "sha256:3b039846c5ad71232b39ee65543f1069ec15481933a7cdfa8cc05aa97dcb405e"
+  },
+  "environment": {
+    "image": "built-by-launcher"
+  },
+  "commands": {
+    "scope": [
+      "@scope"
+    ],
+    "probe": [
+      "@observations",
+      "sh",
+      "/check.sh"
+    ]
+  },
+  "tools": [],
+  "constraints": [],
+  "permissions": [
+    "new:src/main/java/**/*.java",
+    "new:src/test/java/**/*.java"
+  ],
+  "budget": {
+    "seconds": 600
+  },
+  "thresholds": {}
+}

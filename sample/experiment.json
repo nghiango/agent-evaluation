@@ -1,0 +1,43 @@
+{
+  "id": "guidance",
+  "objective": "Compare discount task acceptance with and without repository guidance.",
+  "projectId": "shop",
+  "taskIds": [
+    "bulk-discount"
+  ],
+  "baseline": "baseline",
+  "variants": [
+    {
+      "id": "baseline",
+      "agent": "mock@1",
+      "model": "fixture@1",
+      "settings": {},
+      "contextFiles": [],
+      "skills": []
+    },
+    {
+      "id": "guided",
+      "agent": "mock@1",
+      "model": "fixture@1",
+      "settings": {},
+      "contextFiles": [
+        "guidance/AGENTS.md"
+      ],
+      "skills": []
+    }
+  ],
+  "variables": [
+    "contextFiles"
+  ],
+  "repetitions": 1,
+  "budget": {
+    "seconds": 60
+  },
+  "isolation": "fresh",
+  "seed": 1,
+  "metrics": [
+    "durationSeconds",
+    "tokens",
+    "costUsd"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id":"ABLATION-DRAFT-1",
+  "status":"planning only; no authorization",
+  "repetitions":3,
+  "factor":"guidance file contents only",
+  "controls":"Use one frozen, calibrated suite throughout. Start a new baseline. Keep all platform instructions, global security rules, permissions, prompt, model, reasoning, verifier and timeout identical. Randomize pair order within task.",
+  "decision":"Compare full against leave-one-group-out. Keep a group for further study if its removal worsens the primary outcome in at least two more matched repetitions than it improves, without better mandatory acceptance. Other results are inconclusive. Investigate any new critical defect before adoption.",
+  "groups":{
+    "architecture":["- Route requests through controller","- Use constructor injection."],
+    "testing":["- Unit test the service."],
+    "scope":["- Keep changes focused."]
+  },
+  "contrasts":[
+    {"task":2,"remove":"testing","primary":"newTests","hypothesis":"Explicit testing guidance may cause more failures in the generated suite on create requests. First eliminate test-state leakage.","priority":"first, conditional on calibration"},
+    {"task":4,"remove":"architecture","primary":"noDirect","hypothesis":"Removing layering and injection instructions may increase direct storage dependencies during query optimization.","priority":"optional, only if shortening guidance matters"},
+    {"task":2,"remove":"scope","primary":"scope","hypothesis":"Scope text may be redundant under the existing path restrictions.","priority":"defer; no observed violations, low expected information"}
+  ]
+}

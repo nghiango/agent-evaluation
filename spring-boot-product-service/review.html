@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spring · Independent review</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui;margin:0;color:#182e41;background:#f1f5f8}header,nav,main{padding:14px 3%;display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{background:#153249;color:white}header strong{font-size:19px;margin-right:auto}
+input,textarea,button,select,.btn{font:inherit;padding:7px;border:1px solid #acbdca;border-radius:5px;background:white;color:#16344d;max-width:100%}button,.btn{cursor:pointer}button:hover,.btn:hover{background:#cff2ec}#export{background:#97f1d5;font-weight:650}nav{background:white;border-bottom:1px solid #cdd9df}main{align-items:start;display:grid;grid-template-columns:minmax(0,3fr) minmax(340px,2fr);gap:20px}
+section,aside{background:white;border:1px solid #d9e1e5;padding:18px;border-radius:8px;max-height:calc(100vh - 165px);overflow:auto}h2,h3,p{margin:0 0 10px}small,summary{color:#47637a}pre{font:13px/1.65 monospace;overflow:auto;background:#f5f7fa}pre span{display:block;width:fit-content;min-width:100%;padding:0 6px}.add{background:#e2f6e9}.del{background:#ffe7e5}.file{background:#214762;color:white}article{padding:14px 0;border-top:1px solid #dae2ea}article select{float:right;margin-left:10px}textarea{width:100%;margin-top:8px}code{overflow-wrap:anywhere}#status{margin-left:auto} @media(max-width:900px){main{display:block}section,aside{max-height:none}pre{max-height:55vh}}
+</style>
+<header><strong>Spring / Independent review</strong><label>Reviewer <input id="alias" placeholder="Your alias" size="12"></label>
+<button id="save">Save progress</button><label class="btn">Resume<input type="file" id="load" hidden accept=".json"></label><button id="export">Export labels.csv</button></header>
+<nav><button id="prev">← Previous</button><select aria-label="Case" id="cases"></select><button id="next">Next →</button><b id="status"></b></nav>
+<main><section id="left"><small id="task"></small><h2 id="focus"></h2><p id="desc"></p><ul id="req"></ul><p id="scope"></p><details><summary>Git command and commit</summary><code id="git"></code></details><h3>Changes from starter</h3><small>Green lines were added. Red lines were removed.</small><pre id="diff"></pre></section>
+<aside id="right"><h2>Review each requirement</h2><p>Choose <b>clean</b> if satisfied or <b>defect</b> if violated. Leave uncertain checks blank. Judge each independently. Partial reviews are welcome.</p><p>Use source only. Do not run submissions. Save progress before closing.</p><div id="rows"></div></aside></main>
+<script>
+const data=/*PACKET*/, $=id=>document.getElementById(id), picker=$('cases');
+let answers={},dirty=false;
+const key=(d,c)=>d.sha256+'/'+c.id;
+for(const d of data)picker.add(new Option(d.case+' · '+d.title+' · '+d.focus));
+function progress(){
+ let total=0,count=0;
+ for(const d of data)for(const c of d.criteria){total++;const a=answers[key(d,c)];if(a?.label&&a.note.trim())count++}
+ $('status').textContent=count+' / '+total+' documented';
+}
+function show(){
+ const d=data[picker.selectedIndex],p=d.prompt;
+ $('task').textContent=d.case+' / '+d.title;
+ $('focus').textContent=d.focus;$('desc').textContent=p.description;
+ $('req').replaceChildren(...p.requirements.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+ $('scope').textContent='Allowed changes · '+p.allowed.join(', ')+'. Prohibited · '+p.prohibited.join(', ')+'.';
+ $('git').textContent=d.command+' · '+d.commit;
+ $('diff').replaceChildren(...d.patch.split('\n').map(t=>{const s=document.createElement('span');s.textContent=t||' ';s.className=t.startsWith('diff --git')?'file':t.startsWith('+')?'add':t.startsWith('-')?'del':'';return s}));
+ $('rows').replaceChildren();
+ for(const c of d.criteria){
+  const row=document.createElement('article'),id=key(d,c),a=answers[id]||{label:'',note:''};
+  const s=document.createElement('select');s.add(new Option('Unsure',''));for(const v of ['clean','defect'])s.add(new Option(v,v));s.value=a.label;s.setAttribute('aria-label',c.statement);
+  const q=document.createElement('b');q.textContent=c.statement;
+  const hint=document.createElement('small');hint.textContent=(c.mandatory?'Mandatory':'Advisory')+' · '+c.id;
+  const note=document.createElement('textarea');note.placeholder='Evidence from a file or line and your reasoning';note.rows=2;note.value=a.note;note.hidden=!s.value;
+  s.onchange=note.oninput=()=>{dirty=true;note.hidden=!s.value;answers[id]={label:s.value,note:note.value};progress()};
+  row.append(s,q,document.createElement('br'),hint,note);$('rows').append(row);
+ }
+ $('left').scrollTop=$('right').scrollTop=0;progress();
+ $('prev').disabled=!picker.selectedIndex;$('next').disabled=picker.selectedIndex===data.length-1;
+}
+picker.onchange=show;
+for(const [id,offset] of [['prev',-1],['next',1]])$(id).onclick=()=>{picker.selectedIndex+=offset;show()};
+function download(file,text){
+ const a=document.createElement('a');a.download=file;a.href=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('save').onclick=()=>{download('progress.json',JSON.stringify({answers,alias:$('alias').value,index:picker.selectedIndex}));dirty=false};
+$('load').onchange=async e=>{
+ try{
+ const x=JSON.parse(await e.target.files[0].text());
+ const keys=new Set(data.flatMap(d=>d.criteria.map(c=>key(d,c))));
+ if(!data[x.index]||typeof x.alias!=='string'||Object.entries(x.answers).some(([k,a])=>!keys.has(k)||!['','clean','defect'].includes(a.label)||typeof a.note!=='string'))throw Error();
+ if(dirty&&!confirm('Replace unsaved decisions?'))return;
+ answers=x.answers;$('alias').value=x.alias;picker.selectedIndex=x.index;dirty=false;show()
+ }catch{alert('Choose a progress JSON saved from this packet.')}
+};
+$('export').onclick=()=>{
+ const alias=$('alias').value.trim();if(!alias)return alert('Enter your reviewer alias.');
+ const rows=[['case','title','focus','criterion','question','priority','label','reviewer','rationale','diff','files','command','commit','task','sha256']];
+ for(const [i,d] of data.entries())for(const c of d.criteria){
+  const a=answers[key(d,c)]||{label:'',note:''};
+  if(a.label&&!a.note.trim()){picker.selectedIndex=i;show();return alert('Add evidence for '+d.case+' / '+c.id)}
+  rows.push([d.case,d.title,d.focus,c.id,c.statement,c.mandatory?'Mandatory':'Advisory',a.label,a.label?alias:'',a.label?a.note.trim():'',d.task+'/'+d.case+'.diff',d.files,d.command,d.commit,d.task,d.sha256])
+ }
+ const quote=x=>'"'+String(x).replace(/^([=+@-])/,"'$1").replaceAll('"','""')+'"';
+ download('labels.csv','\ufeff'+rows.map(r=>r.map(quote).join(',')).join('\r\n'))
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+show();
+</script></html>

@@ -1,0 +1,75 @@
+{
+  "id": "retry",
+  "projectId": "spring",
+  "category": "bug fix",
+  "difficulty": "medium",
+  "start": {
+    "revision": "1111111111111111111111111111111111111111"
+  },
+  "public": {
+    "description": "Make order creation safe to retry.",
+    "requirements": [
+      "The same request key and payload must return the original order without creating another, even concurrently."
+    ],
+    "allowed": [
+      "read source",
+      "edit source",
+      "run verification"
+    ],
+    "prohibited": [
+      "edit verification files",
+      "access external services"
+    ]
+  },
+  "private": {
+    "criteria": [
+      {
+        "id": "suite",
+        "statement": "Existing tests pass.",
+        "mandatory": true
+      },
+      {
+        "id": "unique",
+        "statement": "Concurrent retries persist exactly one order and return its identifier.",
+        "mandatory": true
+      },
+      {
+        "id": "layers",
+        "statement": "Project architecture constraints hold.",
+        "mandatory": true
+      }
+    ],
+    "evaluators": [
+      {
+        "id": "suite",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "suite"
+        ],
+        "source": "verify"
+      },
+      {
+        "id": "unique",
+        "version": "1",
+        "kind": "test",
+        "criterionIds": [
+          "unique"
+        ],
+        "source": "protected:retry-suite"
+      },
+      {
+        "id": "layers",
+        "version": "1",
+        "kind": "rule",
+        "criterionIds": [
+          "layers"
+        ],
+        "source": "protected:imports"
+      }
+    ],
+    "criticalFailures": [
+      "unique"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"price.py":"def total(cents, count):\n    return cents * count * 9 // 10 if count >= 10 else cents * count\n"}

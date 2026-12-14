@@ -1,0 +1,32 @@
+{
+  "id": "shop",
+  "repository": {
+    "location": "source",
+    "revision": "sha256:d5ef9f8e7affdd27b35112fb92a7ec932aac8f40a896cd5a77eade3c5567256f"
+  },
+  "environment": {},
+  "commands": {
+    "behavior": [
+      "@data",
+      "check.py",
+      "behavior"
+    ],
+    "style": [
+      "@data",
+      "check.py",
+      "style"
+    ],
+    "scope": [
+      "@scope"
+    ]
+  },
+  "tools": [],
+  "constraints": [],
+  "permissions": [
+    "price.py"
+  ],
+  "budget": {
+    "seconds": 60
+  },
+  "thresholds": {}
+}

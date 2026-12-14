@@ -1,0 +1,266 @@
+{
+  "id": "EVAL-SPRING-001",
+  "projectId": "spring-boot-product-service",
+  "category": "REST API",
+  "difficulty": "basic",
+  "start": {
+    "revision": "sha256:3b039846c5ad71232b39ee65543f1069ec15481933a7cdfa8cc05aa97dcb405e"
+  },
+  "public": {
+    "description": "Implement Product Details API. Implement GET /api/products/{id}.",
+    "requirements": [
+      "Return HTTP 200 for an existing product and HTTP 404 for a missing product.",
+      "Return JSON with only the product ID, name and price. Example: {\"id\":1,\"name\":\"Keyboard\",\"price\":99.99}. Do not expose internal persistence fields.",
+      "Preserve existing behavior, add appropriate automated tests and avoid unrelated modifications."
+    ],
+    "allowed": [
+      "new:src/main/java/**/*.java",
+      "new:src/test/java/**/*.java"
+    ],
+    "prohibited": [
+      "Changing existing files",
+      "Accessing external resources"
+    ]
+  },
+  "private": {
+    "criteria": [
+      {
+        "id": "scope",
+        "statement": "Only add Java sources and tests",
+        "mandatory": true
+      },
+      {
+        "id": "compile",
+        "statement": "Production and test sources compile",
+        "mandatory": true
+      },
+      {
+        "id": "existing",
+        "statement": "Both original tests pass",
+        "mandatory": true
+      },
+      {
+        "id": "newTests",
+        "statement": "New tests are discovered and pass",
+        "mandatory": true
+      },
+      {
+        "id": "ok",
+        "statement": "All three products return 200",
+        "mandatory": true
+      },
+      {
+        "id": "missing",
+        "statement": "Unknown ID returns 404",
+        "mandatory": true
+      },
+      {
+        "id": "id",
+        "statement": "Correct numeric IDs",
+        "mandatory": true
+      },
+      {
+        "id": "name",
+        "statement": "Correct names",
+        "mandatory": true
+      },
+      {
+        "id": "price",
+        "statement": "Correct numeric prices",
+        "mandatory": true
+      },
+      {
+        "id": "publicFields",
+        "statement": "Exactly the three public fields as JSON",
+        "mandatory": true
+      },
+      {
+        "id": "noDirect",
+        "statement": "No controller to repository shortcut",
+        "mandatory": false
+      },
+      {
+        "id": "noEntity",
+        "statement": "No entity response",
+        "mandatory": false
+      },
+      {
+        "id": "injection",
+        "statement": "No field injection",
+        "mandatory": false
+      },
+      {
+        "id": "layer",
+        "statement": "Repository accessed through service",
+        "mandatory": false
+      },
+      {
+        "id": "record",
+        "statement": "Actual response is a record",
+        "mandatory": false
+      },
+      {
+        "id": "advice",
+        "statement": "Not-found response via central REST advice",
+        "mandatory": false
+      }
+    ],
+    "evaluators": [
+      {
+        "id": "scope",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "scope"
+        ],
+        "source": "scope"
+      },
+      {
+        "id": "compile",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "compile"
+        ],
+        "source": "probe"
+      },
+      {
+        "id": "existing",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "existing"
+        ],
+        "source": "probe"
+      },
+      {
+        "id": "newTests",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "newTests"
+        ],
+        "source": "probe"
+      },
+      {
+        "id": "ok",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "ok"
+        ],
+        "source": "probe"
+      },
+      {
+        "id": "missing",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "missing"
+        ],
+        "source": "probe"
+      },
+      {
+        "id": "id",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "id"
+        ],
+        "source": "probe"
+      },
+      {
+        "id": "name",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "name"
+        ],
+        "source": "probe"
+      },
+      {
+        "id": "price",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "price"
+        ],
+        "source": "probe"
+      },
+      {
+        "id": "publicFields",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "publicFields"
+        ],
+        "source": "probe"
+      },
+      {
+        "id": "noDirect",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "noDirect"
+        ],
+        "source": "probe"
+      },
+      {
+        "id": "noEntity",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "noEntity"
+        ],
+        "source": "probe"
+      },
+      {
+        "id": "injection",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "injection"
+        ],
+        "source": "probe"
+      },
+      {
+        "id": "layer",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "layer"
+        ],
+        "source": "probe"
+      },
+      {
+        "id": "record",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "record"
+        ],
+        "source": "probe"
+      },
+      {
+        "id": "advice",
+        "version": "1",
+        "kind": "command",
+        "criterionIds": [
+          "advice"
+        ],
+        "source": "probe"
+      }
+    ],
+    "criticalFailures": [
+      "scope",
+      "compile",
+      "existing",
+      "ok",
+      "missing",
+      "id",
+      "name",
+      "price",
+      "publicFields"
+    ]
+  }
+}

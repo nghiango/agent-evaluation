@@ -1,0 +1,76 @@
+{
+  "id": "bulk-discount",
+  "projectId": "shop",
+  "category": "feature",
+  "difficulty": "easy",
+  "start": {
+    "revision": "sha256:d5ef9f8e7affdd27b35112fb92a7ec932aac8f40a896cd5a77eade3c5567256f"
+  },
+  "public": {
+    "description": "Implement total(cents, count) for nonnegative integers. Only edit the listed file.",
+    "requirements": [
+      "Return cents times count. For 10 or more units, charge 90% of that total, rounded down to whole cents.",
+      "Keep the signature and a single return expression. Use only integer literals, the parameters, +, -, *, //, comparisons and conditional expressions. No other statements.",
+      "Use at most 88 characters per line, no trailing spaces, final newline, maximum 1024 characters."
+    ],
+    "allowed": [
+      "price.py"
+    ],
+    "prohibited": [
+      "Modify any other file",
+      "Use external services"
+    ]
+  },
+  "private": {
+    "criteria": [
+      {
+        "id": "behavior",
+        "statement": "Correct totals across boundaries and rounding cases",
+        "mandatory": true
+      },
+      {
+        "id": "style",
+        "statement": "Single integer expression and formatting",
+        "mandatory": true
+      },
+      {
+        "id": "scope",
+        "statement": "Only price.py changed",
+        "mandatory": true
+      }
+    ],
+    "evaluators": [
+      {
+        "id": "behavior",
+        "kind": "command",
+        "source": "behavior",
+        "criterionIds": [
+          "behavior"
+        ],
+        "version": "1"
+      },
+      {
+        "id": "style",
+        "kind": "command",
+        "source": "style",
+        "criterionIds": [
+          "style"
+        ],
+        "version": "1"
+      },
+      {
+        "id": "scope",
+        "kind": "command",
+        "source": "scope",
+        "criterionIds": [
+          "scope"
+        ],
+        "version": "1"
+      }
+    ],
+    "criticalFailures": [
+      "scope",
+      "behavior"
+    ]
+  }
+}

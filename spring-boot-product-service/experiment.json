@@ -1,0 +1,17 @@
+{
+  "id": "EXP-SPRING-001",
+  "objective": "Does repository guidance improve architecture compliance and implementation quality on the product API task?",
+  "projectId": "spring-boot-product-service",
+  "taskIds": ["EVAL-SPRING-001"],
+  "baseline": "baseline",
+  "variants": [
+    {"id":"baseline","agent":"codex@0.175.0","model":"select-at-launch","settings":{"mode":"response"},"contextFiles":[],"skills":[]},
+    {"id":"guided","agent":"codex@0.175.0","model":"select-at-launch","settings":{"mode":"response"},"contextFiles":["guidance/AGENTS.md"],"skills":[]}
+  ],
+  "variables":["contextFiles"],
+  "repetitions":1,
+  "budget":{"seconds":600},
+  "isolation":"fresh",
+  "seed":1,
+  "metrics":["durationSeconds","tokens","costUsd"]
+}

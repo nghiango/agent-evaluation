@@ -1,0 +1,46 @@
+{
+  "id": "retry-comparison",
+  "objective": "Measure whether a concurrency reminder improves retry safety.",
+  "projectId": "spring",
+  "taskIds": [
+    "retry"
+  ],
+  "baseline": "control",
+  "variants": [
+    {
+      "id": "control",
+      "agent": "example-agent@1",
+      "model": "example-model@1",
+      "settings": {
+        "instruction": ""
+      },
+      "contextFiles": [],
+      "skills": []
+    },
+    {
+      "id": "candidate",
+      "agent": "example-agent@1",
+      "model": "example-model@1",
+      "settings": {
+        "instruction": "Check concurrent requests before finishing."
+      },
+      "contextFiles": [],
+      "skills": []
+    }
+  ],
+  "variables": [
+    "settings.instruction"
+  ],
+  "repetitions": 3,
+  "budget": {
+    "seconds": 480,
+    "costUsd": 1
+  },
+  "isolation": "fresh",
+  "seed": 42,
+  "metrics": [
+    "durationSeconds",
+    "costUsd",
+    "tokens"
+  ]
+}

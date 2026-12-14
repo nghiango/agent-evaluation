@@ -1,0 +1,44 @@
+{
+  "id": "spring",
+  "repository": {
+    "location": "https://example.invalid/spring",
+    "revision": "1111111111111111111111111111111111111111"
+  },
+  "environment": {
+    "java": "21",
+    "framework": "Spring Boot 3.5.0"
+  },
+  "commands": {
+    "verify": [
+      "./gradlew",
+      "test"
+    ],
+    "assemble": [
+      "./gradlew",
+      "assemble"
+    ]
+  },
+  "tools": [
+    "JUnit"
+  ],
+  "constraints": [
+    "Domain code must not import transport modules."
+  ],
+  "budget": {
+    "seconds": 600,
+    "costUsd": 2
+  },
+  "permissions": [
+    "read source",
+    "edit source",
+    "run verification"
+  ],
+  "thresholds": {
+    "durationSeconds": {
+      "operator": "<=",
+      "value": 600,
+      "unit": "s"
+    }
+  },
+  "build": "assemble"
+}

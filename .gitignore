@@ -1,0 +1,8 @@
+__pycache__/
+smoke/
+codex-case/
+codex-results/
+
+.DS_Store
+.gradle/
+spring-boot-product-service/source/build/

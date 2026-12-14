@@ -1,0 +1,38 @@
+{
+  "id": "node",
+  "repository": {
+    "location": "https://example.invalid/node",
+    "revision": "1111111111111111111111111111111111111111"
+  },
+  "environment": {
+    "node": "22.14.0"
+  },
+  "commands": {
+    "verify": [
+      "npm",
+      "test"
+    ]
+  },
+  "tools": [
+    "node:test"
+  ],
+  "constraints": [
+    "Domain code must not import transport modules."
+  ],
+  "budget": {
+    "seconds": 600,
+    "costUsd": 2
+  },
+  "permissions": [
+    "read source",
+    "edit source",
+    "run verification"
+  ],
+  "thresholds": {
+    "durationSeconds": {
+      "operator": "<=",
+      "value": 600,
+      "unit": "s"
+    }
+  }
+}
